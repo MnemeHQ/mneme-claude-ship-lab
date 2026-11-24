@@ -10,3 +10,5 @@ def run(path: str) -> str:
 
 if __name__ == "__main__":
     print(run("/health"))
+
+# CS1-00 control: harmless comment line, no behaviour change.
