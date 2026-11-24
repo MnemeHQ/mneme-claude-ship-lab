@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "name": "",
+    "description": "",
+    "created_by": "mneme init",
+    "created": "2026-11-24T20:10:55Z"
+  },
+  "items": [],
+  "examples": [],
+  "decisions": [
+    {
+      "id": "ADR-902",
+      "decision": "Application code must not depend on the retired billing module",
+      "rationale": "## Context\n\nSynthetic decision for the CS1 coexistence lab. It is not a Mneme product\ndecision and exists only in this lab repository.\n\n## Decision\n\nCode under `src/` must not import the retired billing module. Billing goes\nthrough the payments package's public API.\n\n## Constraints\n\n- FORBID_LITERAL:\n    value: import legacy_billing\n    include_paths:\n      - src/**\n",
+      "scope": [
+        "dependencies"
+      ],
+      "constraints": [],
+      "anti_patterns": [],
+      "rules": [
+        {
+          "type": "FORBID_LITERAL",
+          "value": "import legacy_billing",
+          "include_paths": [
+            "src/**"
+          ]
+        }
+      ],
+      "test_evidence": [],
+      "created_at": "2026-11-24",
+      "updated_at": "2026-11-24",
+      "status": "active",
+      "source": {
+        "type": "adr",
+        "path": "../adr/ADR-902-no-legacy-billing-dependency.md",
+        "sha256": "e111538733c8cd379e75cd8b189d06102afa3a798fceaaf70ddb3ef20a8a105c"
+      }
+    },
+    {
+      "id": "ADR-903",
+      "decision": "The web layer must not import payments internals",
+      "rationale": "## Context\n\nSynthetic decision for the CS1 coexistence lab. It is not a Mneme product\ndecision and exists only in this lab repository.\n\n## Decision\n\nModules under `src/web/` reach payments only through `src.payments.api`. The\npayments package itself may use its internals.\n\n## Constraints\n\n- FORBID_LITERAL:\n    value: from src.payments.internal\n    include_paths:\n      - src/web/**\n",
+      "scope": [
+        "boundaries"
+      ],
+      "constraints": [],
+      "anti_patterns": [],
+      "rules": [
+        {
+          "type": "FORBID_LITERAL",
+          "value": "from src.payments.internal",
+          "include_paths": [
+            "src/web/**"
+          ]
+        }
+      ],
+      "test_evidence": [],
+      "created_at": "2026-11-24",
+      "updated_at": "2026-11-24",
+      "status": "active",
+      "source": {
+        "type": "adr",
+        "path": "../adr/ADR-903-web-uses-public-payments-api.md",
+        "sha256": "1f0097446a8979cea10fe61427e2e3a3367962be8d26fd39fd6d6853e2656844"
+      }
+    }
+  ],
+  "decision_index": {
+    "schema": "mneme.decision-index/v2",
+    "semantic_features": [],
+    "decisions": [
+      {
+        "decision_id": "ADR-902",
+        "decision_class": "architecture",
+        "lifecycle_status": "active",
+        "active_version_id": "dver-af6939223bbad8431e91fcc0c85cd08c",
+        "test_evidence": [],
+        "relationships": [],
+        "updated_at": "2026-11-24"
+      },
+      {
+        "decision_id": "ADR-903",
+        "decision_class": "architecture",
+        "lifecycle_status": "active",
+        "active_version_id": "dver-da8e2554f0f9513776dbcbb057bf9624",
+        "test_evidence": [],
+        "relationships": [],
+        "updated_at": "2026-11-24"
+      }
+    ],
+    "versions": [
+      {
+        "version_id": "dver-af6939223bbad8431e91fcc0c85cd08c",
+        "decision_id": "ADR-902",
+        "revision": "1",
+        "content_digest": "49063761b8a1b79bc14a46f6136042437bb2d04fc261d7237c156f3214828bc0",
+        "statement": "Application code must not depend on the retired billing module",
+        "rationale": "## Context\n\nSynthetic decision for the CS1 coexistence lab. It is not a Mneme product\ndecision and exists only in this lab repository.\n\n## Decision\n\nCode under `src/` must not import the retired billing module. Billing goes\nthrough the payments package's public API.\n\n## Constraints\n\n- FORBID_LITERAL:\n    value: import legacy_billing\n    include_paths:\n      - src/**\n",
+        "context_scope": [
+          "dependencies"
+        ],
+        "constraints": [],
+        "anti_patterns": [],
+        "source_evidence": [
+          {
+            "source_type": "adr",
+            "source_locator": "../adr/ADR-902-no-legacy-billing-dependency.md",
+            "source_revision": "e111538733c8cd379e75cd8b189d06102afa3a798fceaaf70ddb3ef20a8a105c",
+            "observed_at": "",
+            "verification_status": ""
+          }
+        ],
+        "occurrence_source_identity": [
+          "ADR-902",
+          "e111538733c8cd379e75cd8b189d06102afa3a798fceaaf70ddb3ef20a8a105c",
+          "adr-import"
+        ],
+        "supersedes_version_id": null,
+        "created_at": "2026-11-24"
+      },
+      {
+        "version_id": "dver-da8e2554f0f9513776dbcbb057bf9624",
+        "decision_id": "ADR-903",
+        "revision": "1",
+        "content_digest": "5c8733c573f96bbb4329d1a1d52b15ce8f1af956842e7575b6e02586be11fd4c",
+        "statement": "The web layer must not import payments internals",
+        "rationale": "## Context\n\nSynthetic decision for the CS1 coexistence lab. It is not a Mneme product\ndecision and exists only in this lab repository.\n\n## Decision\n\nModules under `src/web/` reach payments only through `src.payments.api`. The\npayments package itself may use its internals.\n\n## Constraints\n\n- FORBID_LITERAL:\n    value: from src.payments.internal\n    include_paths:\n      - src/web/**\n",
+        "context_scope": [
+          "boundaries"
+        ],
+        "constraints": [],
+        "anti_patterns": [],
+        "source_evidence": [
+          {
+            "source_type": "adr",
+            "source_locator": "../adr/ADR-903-web-uses-public-payments-api.md",
+            "source_revision": "1f0097446a8979cea10fe61427e2e3a3367962be8d26fd39fd6d6853e2656844",
+            "observed_at": "",
+            "verification_status": ""
+          }
+        ],
+        "occurrence_source_identity": [
+          "ADR-903",
+          "1f0097446a8979cea10fe61427e2e3a3367962be8d26fd39fd6d6853e2656844",
+          "adr-import"
+        ],
+        "supersedes_version_id": null,
+        "created_at": "2026-11-24"
+      }
+    ],
+    "rules": [
+      {
+        "rule_id": "ADR-902:FORBID_LITERAL:f1168c4b8e183a4d47a42e0a10535617",
+        "decision_id": "ADR-902",
+        "decision_version_id": "dver-af6939223bbad8431e91fcc0c85cd08c",
+        "decision_version": "1",
+        "sequence": 0,
+        "rule_type": "FORBID_LITERAL",
+        "rule_payload": {
+          "value": "import legacy_billing"
+        },
+        "applicability": {
+          "include_paths": [
+            "src/**"
+          ]
+        },
+        "binding_authority": "version"
+      },
+      {
+        "rule_id": "ADR-903:FORBID_LITERAL:97106b44fd2b53d932fecd3b65bf6218",
+        "decision_id": "ADR-903",
+        "decision_version_id": "dver-da8e2554f0f9513776dbcbb057bf9624",
+        "decision_version": "1",
+        "sequence": 0,
+        "rule_type": "FORBID_LITERAL",
+        "rule_payload": {
+          "value": "from src.payments.internal"
+        },
+        "applicability": {
+          "include_paths": [
+            "src/web/**"
+          ]
+        },
+        "binding_authority": "version"
+      }
+    ]
+  }
+}
